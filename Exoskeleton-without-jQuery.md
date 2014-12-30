@@ -15,7 +15,7 @@ For starters, you're going to want to bring NativeView and NativeAjax into your 
 The simplest way is simply to add the files using `<script>` tags in your html file:
 
 ```js
-<script src="bower_components/backbone/backbone.js">
+<script src="bower_components/exoskeleton/exoskeleton.js">
 <script src="bower_components/backbone.nativeview/backbone.nativeview.js">
 <script src="bower_components/backbone.nativeajax/backbone.nativeajax.js">
 
@@ -29,7 +29,7 @@ The simplest way is simply to add the files using `<script>` tags in your html f
 If you are using AMD / requirejs it will look something like this in your main file:
 
 ```js
-define(['backbone', 'backbone.nativeview', 'backbone.nativeajax'], function(Backbone, NativeView, NativeAjax) {
+define(['exoskeleton', 'backbone.nativeview', 'backbone.nativeajax'], function(Backbone, NativeView, NativeAjax) {
   Backbone.View = NativeView;
   Backbone.ajax = NativeAjax;
 });
@@ -38,7 +38,7 @@ define(['backbone', 'backbone.nativeview', 'backbone.nativeajax'], function(Back
 Finally, if you are using a commonjs-based build system (like browserify or webpack), you'll add them like this:
 
 ```js
-var Backbone = require('backbone');
+var Backbone = require('exoskeleton');
 Backbone.View = require('backbone.nativeview');
 Backbone.ajax = require('backbone.nativeajax');
 ```
