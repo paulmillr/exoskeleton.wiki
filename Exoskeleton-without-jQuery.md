@@ -35,7 +35,7 @@ define(['exoskeleton', 'backbone.nativeview', 'backbone.nativeajax'], function(B
 });
 ```
 
-Finally, if you are using a commonjs-based build system (like browserify or webpack), you'll add them like this:
+Finally, if you are using a commonjs-based build tool (like browserify or webpack), you'll add them like this:
 
 ```js
 var Backbone = require('exoskeleton');
@@ -44,14 +44,40 @@ Backbone.View = Backbone.NativeView;
 Backbone.ajax = require('backbone.nativeajax');
 ```
 
-If using Browserify, note that `Backbone.NativeView` requires `backbone` instantly upon instantiation. This becomes problematic as Exoskeleton is our chosen replacement for anything Backbone-related, and we haven't got an interface to tell `NativeView` to use Exoskeleton. To get around this problem try using a transform such as `Aliasify` to swap the reference from `backbone` to `exoskeleton`. Example usage is shown below:
+Keep in mind that NativeView depends on Backbone. If you're using Exoskeleton in place of Backbone you'll have to tell your module loader to alias Exoskeleton first.
 
-```
+If using Browserify, install aliasify (`npm i --save-dev aliasify`) and run your transform globally. 
+
+```js
 bundle.transform('aliasify', {
     aliases: {
         'backbone': 'exoskeleton'
     },
-    global: true, // Important so Aliasify will run on dependencies as well as your source files.
+    global: true, // By default Aliasify only runs against your code (not node_modules). This flag tells it to remap third-party code too.
     verbose: true
+});
+```
+
+For Webpack, use `resolve.alias` in your webpack.config.js file:
+
+```js
+module.exports = {
+  resolve: {
+    alias: {
+      'backbone': 'exoskeleton'
+    }
+  }
+};
+```
+
+Lastly, with AMD:
+
+```js
+requirejs.config({
+  map: {
+    '*': {
+      'backbone': 'exoskeleton'
+    }
+  }
 });
 ```
