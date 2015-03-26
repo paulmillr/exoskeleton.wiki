@@ -39,6 +39,19 @@ Finally, if you are using a commonjs-based build system (like browserify or webp
 
 ```js
 var Backbone = require('exoskeleton');
-Backbone.View = require('backbone.nativeview');
+require('backbone.nativeview');
+Backbone.View = Backbone.NativeView;
 Backbone.ajax = require('backbone.nativeajax');
+```
+
+If using Browserify, note that `Backbone.NativeView` requires `backbone` instantly upon instantiation. This becomes problematic as Exoskeleton is our chosen replacement for anything Backbone-related, and we haven't got an interface to tell `NativeView` to use Exoskeleton. To get around this problem try using a transform such as `Aliasify` to swap the reference from `backbone` to `exoskeleton`. Example usage is shown below:
+
+```
+bundle.transform('aliasify', {
+    aliases: {
+        'backbone': 'exoskeleton'
+    },
+    global: true, // Important so Aliasify will run on dependencies as well as your source files.
+    verbose: true
+});
 ```
