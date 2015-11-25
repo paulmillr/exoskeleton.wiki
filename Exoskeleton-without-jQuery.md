@@ -57,7 +57,7 @@ bundle.transform('aliasify', {
     verbose: true
 });
 ```
-Please note that Exoskeleton tries to require Backbone dependencies (`jquery` and `underscore`) and fail silently if it can't find them
+Please note that Exoskeleton tries to require Backbone dependencies (`jquery` and `underscore`) and fails silently if it can't find them
 
 ```js
 try { _ = require('underscore'); } catch(e) { }
