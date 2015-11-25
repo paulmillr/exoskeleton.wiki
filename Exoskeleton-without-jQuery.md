@@ -57,6 +57,28 @@ bundle.transform('aliasify', {
     verbose: true
 });
 ```
+Please note that Exoskeleton tries to require Backbone dependencies (`jquery` and `underscore`) and fail silently if it can't find them
+
+```js
+try { _ = require('underscore'); } catch(e) { }
+try { $ = require('jquery'); } catch(e) { }
+```
+
+so if you haven't installed a dependency (say `jquery`) you might get an error like: `Cannot find module 'jquery' from 'path/to/node_modules/exoskeleton'`. 
+
+To avoid this, use a Browserify `ignore`:
+
+```js
+bundle
+.ignore('jquery')
+.transform('aliasify', {
+    aliases: {
+        'backbone': 'exoskeleton'
+    },
+    global: true,
+    verbose: true
+});
+```
 
 For Webpack, use `resolve.alias` in your webpack.config.js file:
 
