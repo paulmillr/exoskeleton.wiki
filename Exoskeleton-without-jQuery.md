@@ -88,7 +88,12 @@ module.exports = {
     alias: {
       'backbone': 'exoskeleton'
     }
-  }
+  },
+
+  plugins: [
+    new webpack.IgnorePlugin(/^jquery$/),
+    new webpack.IgnorePlugin(/^underscore$/)
+  ]
 };
 ```
 
